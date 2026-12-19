@@ -78,7 +78,7 @@
     {
       "name": "real-broad",
       "title": "The yen is worth a third of its 1995 peak in real terms; the renminbi has gained three-quarters since 1994",
-      "description": "Real broad effective exchange rates (against 64 trading partners, adjusted for consumer prices), index 2020 = 100, monthly since January 1994 (Bank for International Settlements). Higher means stronger.",
+      "description": "Real broad effective exchange rates (BIS broad basket of 64 economies, adjusted for consumer prices), index 2020 = 100, monthly since January 1994 (Bank for International Settlements). Higher means stronger.",
       "resources": [
         "eer-monthly"
       ],
