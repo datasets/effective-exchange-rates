@@ -1,4 +1,4 @@
-In real terms the Japanese yen is worth about a third of what it was at its 1995 peak. Against a trade-weighted basket of 64 partners' currencies, adjusted for differences in inflation, it stood at 67 in November 2026 (2020 = 100), close to the record low of 65 it hit in July 2026, against 194 in April 1995; on the narrower basket that goes back to 1964 it is at its weakest since 1967. China's renminbi moved the other way, gaining three-quarters since 1994. This dataset gives the Bank for International Settlements' monthly nominal and real effective exchange rates for 64 economies.
+In real terms the Japanese yen is worth about a third of what it was at its 1995 peak. Against a trade-weighted basket of 64 partners' currencies, adjusted for differences in inflation, it stood at 67 in November 2026 (2020 = 100), close to the low of 65 it hit in July 2026 (the lowest since the broad series began in 1994), against 194 in April 1995; on the narrower basket that goes back to 1964 it is at its weakest since 1967. China's renminbi moved the other way, gaining three-quarters since 1994. This dataset gives the Bank for International Settlements' monthly nominal and real effective exchange rates for 64 economies.
 
 ## What stands out
 
@@ -8,7 +8,7 @@ In real terms the Japanese yen is worth about a third of what it was at its 1995
 
 ## Data
 
-- `data/eer-monthly.csv`: one row per month, economy, type and basket: the nominal and real effective exchange rate indices (2020 average = 100) on the broad basket (64 economies, from January 1994) and the narrow basket (27 economies, from January 1964).
+- `data/eer-monthly.csv`: one row per month, economy, type and basket: the nominal and real effective exchange rate indices (2020 average = 100) on the broad basket (64 economies, from January 1994) and the narrow basket (27 economies, from January 1964; the narrow nominal index covers 26, without Mexico).
 
 An effective exchange rate is a weighted average of a currency's exchange rates against its trading partners' currencies, with weights from trade flows; a higher index means a stronger currency. The real index adjusts for relative consumer prices, so it measures how competitive a country's goods are; the nominal index does not. Compare an economy with itself over time, not index levels across economies: each index is 100 in 2020 by construction. Countries with very high inflation (Argentina, Türkiye) have nominal indices that fall by orders of magnitude.
 
