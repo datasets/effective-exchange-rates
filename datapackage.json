@@ -1,0 +1,166 @@
+{
+  "name": "effective-exchange-rates",
+  "title": "Effective Exchange Rates by Country, Monthly",
+  "description": "In real terms the Japanese yen is worth about a third of its 1995 peak and is at its weakest since the late 1960s, while China's renminbi has gained three-quarters since 1994. Monthly nominal and real effective exchange rates, each currency's value against a trade-weighted basket of its partners', for 64 economies since 1994 (broad basket) and 27 since 1964 (narrow basket), from the Bank for International Settlements. Updated monthly.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher to match the BIS terms, which govern the data: \"The use of the statistics is unrestricted, provided that: if the statistics are reproduced, the BIS must be cited in your publication or product as the source of the statistics\"; a translation must say it is not an official BIS translation; use must not imply endorsement by or affiliation with the BIS; and including the statistics in a commercial product must not add any charge to its users. Credit: Bank for International Settlements, Effective exchange rates.",
+      "path": "https://data.bis.org/help/legal"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bank for International Settlements, Effective exchange rates (dataflow WS_EER), bulk download",
+      "path": "https://data.bis.org/static/bulk/WS_EER_csv_flat.zip"
+    },
+    {
+      "title": "BIS effective exchange rate statistics",
+      "path": "https://data.bis.org/topics/EER"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "eer-monthly",
+      "path": "data/eer-monthly.csv",
+      "title": "Monthly nominal and real effective exchange rates for 64 economies (index, 2020 = 100)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "iso2",
+          "type",
+          "basket"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month (monthly average)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Economy, as named by the BIS (Euro area included)."
+          },
+          {
+            "name": "iso2",
+            "type": "string",
+            "description": "Two-letter economy code (XM for the euro area)."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "nominal (trade-weighted average of exchange rates) or real (adjusted for relative consumer prices)."
+          },
+          {
+            "name": "basket",
+            "type": "string",
+            "description": "broad (64 trading partners, from 1994) or narrow (27, from 1964)."
+          },
+          {
+            "name": "index_2020_100",
+            "type": "number",
+            "description": "Effective exchange rate index, 2020 average = 100; a higher value means a stronger currency."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "real-broad",
+      "title": "The yen is worth a third of its 1995 peak in real terms; the renminbi has gained three-quarters since 1994",
+      "description": "Real broad effective exchange rates (against 64 trading partners, adjusted for consumer prices), index 2020 = 100, monthly since January 1994 (Bank for International Settlements). Higher means stronger.",
+      "resources": [
+        "eer-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.type == 'real' && datum.basket == 'broad' && indexof(['Japan','China','United States','Euro area'], datum.country) >= 0"
+          },
+          {
+            "calculate": "toNumber(datum.index_2020_100)",
+            "as": "v"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative",
+            "axis": {
+              "title": "Real effective exchange rate (2020 = 100)"
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Japan",
+              "China",
+              "United States",
+              "Euro area"
+            ],
+            "scale": {
+              "domain": [
+                "Japan",
+                "China",
+                "United States",
+                "Euro area"
+              ],
+              "range": [
+                "#c2410c",
+                "#111827",
+                "#8b929d",
+                "#cbd5e1"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Economy"
+            },
+            {
+              "field": "month",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "v",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Index"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
