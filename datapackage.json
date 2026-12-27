@@ -1,7 +1,7 @@
 {
   "name": "effective-exchange-rates",
   "title": "Effective Exchange Rates by Country, Monthly",
-  "description": "In real terms the Japanese yen is worth about a third of its 1995 peak and is at its weakest since the late 1960s, while China's renminbi has gained three-quarters since 1994. Monthly nominal and real effective exchange rates, each currency's value against a trade-weighted basket of its partners', for 64 economies since 1994 (broad basket) and 27 since 1964 (narrow basket), from the Bank for International Settlements. Updated monthly.",
+  "description": "In real terms the Japanese yen is worth about a third of its 1995 peak and hit a 61-year low in July 2026, while China's renminbi has gained three-quarters since 1994. Monthly nominal and real effective exchange rates, each currency's value against a trade-weighted basket of its partners', for 64 economies since 1994 (broad basket) and 27 since 1964 (narrow basket), from the Bank for International Settlements. Updated monthly.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
