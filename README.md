@@ -6,6 +6,10 @@ In real terms the Japanese yen is worth about a third of what it was at its 1995
 - **The renminbi's long climb**: from 53 in January 1994 to a peak of 107 in March 2022; it was 94 in November 2026.
 - **The dollar is near its strongest since 1994**: 109 in November 2026, after a high of 114 in January 2025 and a low of 78 in July 2011.
 
+## Stories from this data
+
+- [Why did Japan get so cheap?](https://datahub.io/blog/cheap-japan): In 2000 a Big Mac cost more in Japan than in America. Today it costs half as much, and less than in China, Thailand or South Korea. The weak yen is only half the reason.
+
 ## Data
 
 - `data/eer-monthly.csv`: one row per month, economy, type and basket: the nominal and real effective exchange rate indices (2020 average = 100) on the broad basket (64 economies, from January 1994) and the narrow basket (27 economies, from January 1964; the narrow nominal index covers 26, without Mexico).
